@@ -18,6 +18,10 @@ export default function Main({ ticketsPromise }) {
     setInProgress(inProgress.filter((t) => t.id !== ticket.id));
     setResolved([...resolved, ticket]);
   };
+
+  const availableTickets = tickets.filter(
+    (ticket) => ![...inProgress, ...resolved].some((t) => t.id === ticket.id),
+  );
   return (
     <>
       <div className="flex flex-col md:flex-row gap-5 mt-10">
@@ -41,12 +45,12 @@ export default function Main({ ticketsPromise }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] lg:grid-cols-[3fr_1fr] gap-8 mt-10 border-2 border-red-300 p-4">
+      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] lg:grid-cols-[3fr_1fr] gap-8 mt-10 p-4">
         <div>
           <h2 className="text-2xl mb-4">Customer Tickets</h2>
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-            {tickets.map((ticket) => (
+            {availableTickets.map((ticket) => (
               <TicketCard
                 key={ticket.id}
                 ticket={ticket}

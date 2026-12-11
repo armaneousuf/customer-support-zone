@@ -2,11 +2,12 @@ import Navbar from "./components/Navbar";
 import Main from "./components/Main";
 import "./App.css";
 import { Suspense } from "react";
+import Footer from "./components/Footer";
 
 const fetchTickets = async () => {
   const res = await fetch("/ticketsData.json");
   return res.json();
-}
+};
 
 const ticketsPromise = fetchTickets();
 
@@ -17,6 +18,7 @@ function App() {
       <Suspense fallback={<p>Data loading</p>}>
         <Main ticketsPromise={ticketsPromise} />
       </Suspense>
+      <Footer />
     </main>
   );
 }
