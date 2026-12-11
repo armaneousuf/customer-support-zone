@@ -1,12 +1,22 @@
 import Navbar from "./components/Navbar";
-import "./App.css";
 import Main from "./components/Main";
+import "./App.css";
+import { Suspense } from "react";
+
+const fetchTickets = async () => {
+  const res = await fetch("/public/ticketsData.json");
+  return res.json();
+}
+
+const ticketsPromise = fetchTickets();
 
 function App() {
   return (
     <main className="mx-auto w-full max-w-300 px-4">
       <Navbar />
-      <Main />
+      <Suspense fallback={<p>Data loading</p>}>
+        <Main ticketsPromise={ticketsPromise} />
+      </Suspense>
     </main>
   );
 }

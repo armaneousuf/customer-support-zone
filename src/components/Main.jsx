@@ -1,6 +1,9 @@
+import { use } from "react";
 import DateIcon from "../assets/DateIcon";
 
-export default function Main() {
+export default function Main({ticketsPromise}) {
+  const tickets = use(ticketsPromise)
+  console.log(tickets)
   return (
     <>
       <div className="flex flex-col md:flex-row gap-5 mt-10">
