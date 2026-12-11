@@ -5,12 +5,12 @@ const priorityStyle = {
   Low: "text-[#02A53B]",
   Medium: "text-[#FEBB0C]",
 };
-export default function TicketCard({ ticket }) {
+export default function TicketCard({ ticket, handleSelect }) {
   const { id, title, status, description, priority, customer, createdAt } =
     ticket;
   return (
     <div className="h-full">
-      <div className="flex h-full flex-col gap-3 p-5 rounded shadow-md">
+      <div onClick={() => handleSelect(ticket)} className="flex h-full flex-col gap-3 p-5 rounded shadow-md cursor-pointer">
         <div className="flex justify-between items-start gap-3">
           <h3 className="text-[18px] leading-snug">{title}</h3>
           <span

@@ -1,9 +1,23 @@
-import { use } from "react";
+import { use, useState } from "react";
 import TicketCard from "./TicketCard";
 import Vector1 from "../assets/vector1.png";
 export default function Main({ ticketsPromise }) {
   const tickets = use(ticketsPromise);
-  console.log(tickets);
+  const [inProgress, setInProgress] = useState([]);
+  const [resolved, setResolved] = useState([]);
+
+  const handleSelect = (ticket) => {
+    const alreadyAdded = [...inProgress, ...resolved].some(
+      (t) => t.id === ticket.id,
+    );
+    if (alreadyAdded) return;
+    setInProgress([...inProgress, ticket]);
+  };
+
+  const handleComplete = (ticket) => {
+    setInProgress(inProgress.filter((t) => t.id !== ticket.id));
+    setResolved([...resolved, ticket]);
+  };
   return (
     <>
       <div className="flex flex-col md:flex-row gap-5 mt-10">
@@ -33,13 +47,32 @@ export default function Main({ ticketsPromise }) {
 
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
             {tickets.map((ticket) => (
-              <TicketCard key={ticket.id} ticket={ticket} />
+              <TicketCard
+                key={ticket.id}
+                ticket={ticket}
+                handleSelect={handleSelect}
+              />
             ))}
           </div>
         </div>
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl">Task Status</h2>
+            {inProgress.length === 0 ? (
+              <p>Select a ticket to add to Task Status</p>
+            ) : (
+              inProgress.map((ticket) => (
+                <div key={ticket.id} className="p-4 rounded shadow-md">
+                  <h3>{ticket.title}</h3>
+                  <button
+                    onClick={() => handleComplete(ticket)}
+                    className="mt-3 w-full py-2 rounded bg-[#02A53B] text-white cursor-pointer"
+                  >
+                    Complete
+                  </button>
+                </div>
+              ))
+            )}
             <p>Select a ticket to add to Task Status</p>
           </div>
           <div className="flex flex-col gap-2">
