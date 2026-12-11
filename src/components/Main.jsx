@@ -28,7 +28,7 @@ export default function Main({ ticketsPromise }) {
             className="absolute inset-0 -z-10 h-full w-full object-cover"
           />
           In-progress
-          <span className="block mt-2 text-5xl">0</span>
+          <span className="block mt-2 text-5xl">{inProgress.length}</span>
         </p>
         <p className="relative isolate overflow-hidden flex-1 py-12 md:py-25 text-center text-2xl bg-linear-to-r from-[#3AB76D] to-[#00817A] text-white rounded">
           <img
@@ -37,7 +37,7 @@ export default function Main({ ticketsPromise }) {
             className="absolute inset-0 -z-10 h-full w-full object-cover"
           />
           Resolved
-          <span className="block mt-2 text-5xl">0</span>
+          <span className="block mt-2 text-5xl">{resolved.length}</span>
         </p>
       </div>
 
@@ -73,11 +73,14 @@ export default function Main({ ticketsPromise }) {
                 </div>
               ))
             )}
-            <p>Select a ticket to add to Task Status</p>
           </div>
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl">Resolved Task</h2>
-            <p>No resolved tasks yet.</p>
+            {resolved.length === 0 ? (
+              <p>No resolved tasks yet.</p>
+            ) : (
+              resolved.map((ticket) => <p key={ticket.id}>{ticket.title}</p>)
+            )}
           </div>
         </div>
       </div>
