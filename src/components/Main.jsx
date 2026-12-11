@@ -1,17 +1,27 @@
 import { use } from "react";
 import TicketCard from "./TicketCard";
-
+import Vector1 from "../assets/vector1.png";
 export default function Main({ ticketsPromise }) {
   const tickets = use(ticketsPromise);
   console.log(tickets);
   return (
     <>
       <div className="flex flex-col md:flex-row gap-5 mt-10">
-        <p className="flex-1 py-12 md:py-25 text-center bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-white text-2xl rounded">
+        <p className="relative isolate overflow-hidden flex-1 py-12 md:py-25 text-center bg-linear-to-r from-[#632EE3] to-[#9F62F2] text-white text-2xl rounded">
+          <img
+            src={Vector1}
+            alt=""
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+          />
           In-progress
           <span className="block mt-2 text-5xl">0</span>
         </p>
-        <p className="flex-1 py-12 md:py-25 text-center text-2xl bg-linear-to-r from-[#3AB76D] to-[#00817A] text-white rounded">
+        <p className="relative isolate overflow-hidden flex-1 py-12 md:py-25 text-center text-2xl bg-linear-to-r from-[#3AB76D] to-[#00817A] text-white rounded">
+          <img
+            src={Vector1}
+            alt=""
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+          />
           Resolved
           <span className="block mt-2 text-5xl">0</span>
         </p>
