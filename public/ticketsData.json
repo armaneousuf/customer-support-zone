@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1001,
+    "title": "Login Issues - Can't Access Account",
+    "description": "Customer is unable to log in to their account. They've tried resetting their password multiple times but still receive an invalid credentials error.",
+    "customer": "John Smith",
+    "priority": "High",
+    "status": "Open",
+    "createdAt": "2024-01-15"
+  },
+  {
+    "id": 1002,
+    "title": "Payment Failed - Card Declined",
+    "description": "Customer's payment is declined at checkout, even though their bank confirms the card is active and has no restrictions.",
+    "customer": "Sarah Johnson",
+    "priority": "High",
+    "status": "In-Progress",
+    "createdAt": "2024-01-16"
+  },
+  {
+    "id": 1003,
+    "title": "Unable to Download Invoice",
+    "description": "Clicking the download button on the billing page does nothing. The customer needs the invoice for their expense report.",
+    "customer": "Michael Brown",
+    "priority": "Medium",
+    "status": "Open",
+    "createdAt": "2024-01-17"
+  },
+  {
+    "id": 1004,
+    "title": "App Crashes on Startup",
+    "description": "The mobile app closes immediately after opening on the customer's Android phone. Reinstalling it did not help.",
+    "customer": "Emily Davis",
+    "priority": "High",
+    "status": "Open",
+    "createdAt": "2024-01-18"
+  },
+  {
+    "id": 1005,
+    "title": "Email Notifications Not Arriving",
+    "description": "Customer has not received any order or account emails for the past week and has already checked the spam folder.",
+    "customer": "David Wilson",
+    "priority": "Medium",
+    "status": "In-Progress",
+    "createdAt": "2024-01-19"
+  },
+  {
+    "id": 1006,
+    "title": "Wrong Subscription Plan Charged",
+    "description": "Customer selected the basic plan but was billed for the premium plan. They are requesting a refund of the difference.",
+    "customer": "Jessica Miller",
+    "priority": "High",
+    "status": "Open",
+    "createdAt": "2024-01-20"
+  },
+  {
+    "id": 1007,
+    "title": "Profile Picture Upload Error",
+    "description": "Uploading a new profile picture shows an unknown error, even with a small JPG file.",
+    "customer": "Daniel Moore",
+    "priority": "Low",
+    "status": "Open",
+    "createdAt": "2024-01-21"
+  },
+  {
+    "id": 1008,
+    "title": "Slow Dashboard Loading",
+    "description": "The dashboard takes more than 30 seconds to load. Other websites work normally on the same connection.",
+    "customer": "Olivia Taylor",
+    "priority": "Medium",
+    "status": "In-Progress",
+    "createdAt": "2024-01-22"
+  },
+  {
+    "id": 1009,
+    "title": "Two-Factor Code Not Received",
+    "description": "Customer is not receiving the SMS verification code and is locked out of their account.",
+    "customer": "James Anderson",
+    "priority": "High",
+    "status": "In-Progress",
+    "createdAt": "2024-01-23"
+  },
+  {
+    "id": 1010,
+    "title": "Dark Mode Display Problem",
+    "description": "Some text on the settings page is invisible when dark mode is turned on.",
+    "customer": "Sophia Thomas",
+    "priority": "Low",
+    "status": "Open",
+    "createdAt": "2024-01-24"
+  },
+  {
+    "id": 1011,
+    "title": "Duplicate Order Placed",
+    "description": "The checkout page froze and the customer clicked again, which created two identical orders. They want one cancelled.",
+    "customer": "William Jackson",
+    "priority": "Medium",
+    "status": "Open",
+    "createdAt": "2024-01-25"
+  },
+  {
+    "id": 1012,
+    "title": "Cannot Update Shipping Address",
+    "description": "The save button stays disabled after the customer edits their shipping address.",
+    "customer": "Ava White",
+    "priority": "Medium",
+    "status": "In-Progress",
+    "createdAt": "2024-01-26"
+  },
+  {
+    "id": 1013,
+    "title": "Search Returns No Results",
+    "description": "Searching for products that are clearly in stock returns an empty page.",
+    "customer": "Benjamin Harris",
+    "priority": "Low",
+    "status": "Open",
+    "createdAt": "2024-01-27"
+  },
+  {
+    "id": 1014,
+    "title": "Data Export Incomplete",
+    "description": "The exported CSV file only includes the first 100 records instead of the customer's full history.",
+    "customer": "Mia Martin",
+    "priority": "Medium",
+    "status": "Open",
+    "createdAt": "2024-01-28"
+  },
+  {
+    "id": 1015,
+    "title": "Request to Delete Account",
+    "description": "Customer wants their account and personal data permanently deleted and is asking for written confirmation.",
+    "customer": "Lucas Thompson",
+    "priority": "Low",
+    "status": "In-Progress",
+    "createdAt": "2024-01-29"
+  }
+]
