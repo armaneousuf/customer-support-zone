@@ -2,7 +2,3 @@
 @plugin "daisyui" {
   themes: light --default;
 }
-
-cards {
-  border: 1px solid rgb(104, 14, 104);
-}

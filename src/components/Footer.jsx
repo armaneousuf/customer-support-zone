@@ -35,7 +35,7 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="mt-10 w-full bg-black text-white">
+    <footer className="mt-10 w-full bg-black text-white rounded">
       <div className="mx-auto max-w-7xl px-6 py-12">
         <div className="footer grid-cols-2 gap-x-6 gap-y-10 text-sm md:grid-cols-4 lg:grid-cols-[2fr_repeat(4,1fr)]">
           <div className="col-span-2 max-w-sm md:col-span-4 lg:col-span-1">
