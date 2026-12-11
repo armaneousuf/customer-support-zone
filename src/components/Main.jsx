@@ -1,6 +1,7 @@
 import { use, useState } from "react";
 import TicketCard from "./TicketCard";
 import Vector1 from "../assets/vector1.png";
+import { toast } from "react-toastify";
 export default function Main({ ticketsPromise }) {
   const tickets = use(ticketsPromise);
   const [inProgress, setInProgress] = useState([]);
@@ -12,11 +13,13 @@ export default function Main({ ticketsPromise }) {
     );
     if (alreadyAdded) return;
     setInProgress([...inProgress, ticket]);
+    toast.info(`"${ticket.title}" added to Task Status`);
   };
 
   const handleComplete = (ticket) => {
     setInProgress(inProgress.filter((t) => t.id !== ticket.id));
     setResolved([...resolved, ticket]);
+    toast.success(`"${ticket.title}" resolved`);
   };
 
   const availableTickets = tickets.filter(

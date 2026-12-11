@@ -3,6 +3,7 @@ import Main from "./components/Main";
 import "./App.css";
 import { Suspense } from "react";
 import Footer from "./components/Footer";
+import { ToastContainer } from "react-toastify";
 
 const fetchTickets = async () => {
   const res = await fetch("/ticketsData.json");
@@ -19,6 +20,7 @@ function App() {
         <Main ticketsPromise={ticketsPromise} />
       </Suspense>
       <Footer />
+      <ToastContainer position="top-right" autoClose={100} />
     </main>
   );
 }
