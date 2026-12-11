@@ -32,8 +32,8 @@ export default function TicketCard({ ticket, handleSelect }) {
           <p className={`uppercase ${priorityStyle[priority]}`}>
             {priority} Priority
           </p>
-          <p>{customer}</p>
-          <p className="flex items-center gap-2">
+          <p className="text-[#627382]">{customer}</p>
+          <p className="flex items-center gap-2 text-[#627382]">
             <DateIcon />
             {createdAt}
           </p>

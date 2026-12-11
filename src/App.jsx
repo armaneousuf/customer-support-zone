@@ -20,7 +20,7 @@ function App() {
         <Main ticketsPromise={ticketsPromise} />
       </Suspense>
       <Footer />
-      <ToastContainer position="top-right" autoClose={100} />
+      <ToastContainer position="top-left" autoClose={500} />
     </main>
   );
 }
