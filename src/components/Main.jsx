@@ -1,9 +1,9 @@
 import { use } from "react";
-import DateIcon from "../assets/DateIcon";
+import TicketCard from "./TicketCard";
 
-export default function Main({ticketsPromise}) {
-  const tickets = use(ticketsPromise)
-  console.log(tickets)
+export default function Main({ ticketsPromise }) {
+  const tickets = use(ticketsPromise);
+  console.log(tickets);
   return (
     <>
       <div className="flex flex-col md:flex-row gap-5 mt-10">
@@ -17,58 +17,14 @@ export default function Main({ticketsPromise}) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-4 mt-10 border-2 border-red-300 p-4">
+      <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] lg:grid-cols-[3fr_1fr] gap-8 mt-10 border-2 border-red-300 p-4">
         <div>
           <h2 className="text-2xl mb-4">Customer Tickets</h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="flex flex-col gap-3 p-5 rounded shadow-md">
-              <div className="flex justify-between items-start gap-3">
-                <h3 className="text-[18px]">
-                  Login Issues - Can't Access Account
-                </h3>
-                <span className="bg-[#B9F8CF] text-[16px] px-5 rounded-full">
-                  Open
-                </span>
-              </div>
-              <p className="text-[#627382]">
-                Customer is unable to log in to their account. They've tried
-                resetting their password multiple times but still...
-              </p>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-sm">
-                <p>#1001</p>
-                <p>HIGH PRIORITY</p>
-                <p>name</p>
-                <p className="flex items-center gap-2">
-                  <DateIcon />
-                  date goes here
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-3 p-5 rounded shadow-md">
-              <div className="flex justify-between items-start gap-3">
-                <h3 className="text-[18px]">
-                  Login Issues - Can't Access Account
-                </h3>
-                <span className="bg-[#B9F8CF] text-[16px] px-5 rounded-full">
-                  Open
-                </span>
-              </div>
-              <p className="text-[#627382]">
-                Customer is unable to log in to their account. They've tried
-                resetting their password multiple times but still...
-              </p>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 text-sm">
-                <p>#1001</p>
-                <p>HIGH PRIORITY</p>
-                <p>name</p>
-                <p className="flex items-center gap-2">
-                  <DateIcon />
-                  date goes here
-                </p>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+            {tickets.map((ticket) => (
+              <TicketCard key={ticket.id} ticket={ticket} />
+            ))}
           </div>
         </div>
         <div className="flex flex-col gap-8">

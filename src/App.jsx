@@ -4,7 +4,7 @@ import "./App.css";
 import { Suspense } from "react";
 
 const fetchTickets = async () => {
-  const res = await fetch("/public/ticketsData.json");
+  const res = await fetch("/ticketsData.json");
   return res.json();
 }
 
